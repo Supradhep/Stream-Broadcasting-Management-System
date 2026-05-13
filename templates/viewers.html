@@ -1,0 +1,10 @@
+{% extends "entity_table.html" %}
+{% block form %}
+<form method="post" class="form-grid">
+  <label>Viewer name <input name="viewer_name" required maxlength="100" /></label>
+  <label>Email <input name="email" type="email" required maxlength="150" /></label>
+  <label>City <input name="city" maxlength="80" placeholder="Optional" /></label>
+  <label>Age <input name="age" type="number" min="1" required /></label>
+  <button type="submit">Save to database</button>
+</form>
+{% endblock %}

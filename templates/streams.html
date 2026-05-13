@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="form-panel">
+  <h2>Add stream</h2>
+  {% if not channels %}
+    <p class="muted">Create at least one channel first.</p>
+  {% else %}
+  <form method="post" class="form-grid">
+    <label>Title <input name="title" required maxlength="200" /></label>
+    <label>Start time <input name="start_time" type="datetime-local" required /></label>
+    <label>Duration (minutes) <input name="duration" type="number" min="1" required /></label>
+    <label>Channel
+      <select name="channel_id" required>
+        {% for c in channels %}
+          <option value="{{ c['channel_id'] }}">{{ c['channel_name'] }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <button type="submit">Save to database</button>
+  </form>
+  {% endif %}
+</div>
+
+{% if rows %}
+<div class="data-table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr>
+        {% for col in columns %}
+          <th>{{ col }}</th>
+        {% endfor %}
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+        <tr>
+          {% for col in columns %}
+            <td>{{ row[col] }}</td>
+          {% endfor %}
+          <td class="actions-cell">
+            <a class="btn btn-secondary" href="{{ url_for(edit_endpoint, stream_id=row['stream_id']) }}">Edit</a>
+            <form
+              method="post"
+              action="{{ url_for(delete_endpoint, stream_id=row['stream_id']) }}"
+              class="inline-form"
+              onsubmit="return confirm('Delete this stream?');"
+            >
+              <button type="submit" class="btn btn-danger">Delete</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+  <p class="muted">No streams yet.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="stats">
+  <div class="stat-card"><span class="stat-value">{{ stats.channels }}</span><span class="stat-label">Channels</span>
+  </div>
+  <div class="stat-card"><span class="stat-value">{{ stats.streams }}</span><span class="stat-label">Streams</span>
+  </div>
+  <div class="stat-card"><span class="stat-value">{{ stats.streamers }}</span><span class="stat-label">Streamers</span>
+  </div>
+  <div class="stat-card"><span class="stat-value">{{ stats.viewers }}</span><span class="stat-label">Viewers</span>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="section-title">Recent streams</h2>
+  <div class="card-row">
+    {% for s in live_streams %}
+    <article class="stream-card">
+      <div class="stream-thumb"></div>
+      <div class="stream-body">
+        <h3>{{ s['title'] }}</h3>
+        <p class="muted">{{ s['channel_name'] }}</p>
+        <p class="muted">{{ s['start_time'] }}</p>
+      </div>
+    </article>
+    {% else %}
+    <p class="muted">No streams yet — add channels and streams from the navigation.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

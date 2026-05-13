@@ -1,0 +1,11 @@
+{% extends "form_panel.html" %}
+{% block form %}
+  <form method="post" class="form-grid">
+    <label>Channel name <input name="channel_name" required maxlength="100" value="{{ record['channel_name'] }}" /></label>
+    <label>Category <input name="category" required maxlength="50" placeholder="Gaming, Technology…" value="{{ record['category'] }}" /></label>
+    <label>Created date <input name="created_date" type="date" required value="{{ record['created_date'] }}" /></label>
+    <label>Language <input name="language" required maxlength="30" value="{{ record['language'] }}" /></label>
+    <button type="submit">Update in database</button>
+  </form>
+{% endblock %}
+

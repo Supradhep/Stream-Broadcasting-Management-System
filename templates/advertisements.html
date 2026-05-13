@@ -1,0 +1,9 @@
+{% extends "entity_table.html" %}
+{% block form %}
+<form method="post" class="form-grid">
+  <label>Brand name <input name="brand_name" required maxlength="100" /></label>
+  <label>Duration (seconds) <input name="ad_duration" type="number" min="1" required /></label>
+  <label>Cost <input name="cost" type="number" step="0.01" min="0" required /></label>
+  <button type="submit">Save to database</button>
+</form>
+{% endblock %}

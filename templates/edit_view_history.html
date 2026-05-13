@@ -1,0 +1,19 @@
+{% extends "form_panel.html" %}
+{% block form %}
+  <p class="muted">
+    Editing view record for <strong>{{ record['viewer_name'] }}</strong> watching <strong>{{ record['stream_title'] }}</strong>
+  </p>
+  <form method="post" class="form-grid">
+    <label>Watch time (minutes) <input name="watch_time" type="number" min="0" required value="{{ record['watch_time'] }}" /></label>
+    <label>Device
+      <select name="device_type" required>
+        <option value="Mobile" {% if record['device_type'] == 'Mobile' %}selected{% endif %}>Mobile</option>
+        <option value="Desktop" {% if record['device_type'] == 'Desktop' %}selected{% endif %}>Desktop</option>
+        <option value="Smart TV" {% if record['device_type'] == 'Smart TV' %}selected{% endif %}>Smart TV</option>
+        <option value="Tablet" {% if record['device_type'] == 'Tablet' %}selected{% endif %}>Tablet</option>
+      </select>
+    </label>
+    <button type="submit">Update in database</button>
+  </form>
+{% endblock %}
+

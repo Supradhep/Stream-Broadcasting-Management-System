@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="form-panel">
+  <h2>New subscription</h2>
+  {% if not viewers or not channels %}
+    <p class="muted">Need at least one viewer and one channel.</p>
+  {% else %}
+  <form method="post" class="form-grid">
+    <label>Viewer
+      <select name="viewer_id" required>
+        {% for v in viewers %}
+          <option value="{{ v['viewer_id'] }}">{{ v['viewer_name'] }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Channel
+      <select name="channel_id" required>
+        {% for c in channels %}
+          <option value="{{ c['channel_id'] }}">{{ c['channel_name'] }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Start date <input name="start_date" type="date" required /></label>
+    <label>Status
+      <select name="status" required>
+        <option value="Active">Active</option>
+        <option value="Inactive">Inactive</option>
+      </select>
+    </label>
+    <button type="submit">Save to database</button>
+  </form>
+  {% endif %}
+</div>
+
+{% if rows %}
+<div class="data-table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>viewer_id</th>
+        <th>viewer_name</th>
+        <th>channel_id</th>
+        <th>channel_name</th>
+        <th>start_date</th>
+        <th>status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+        <tr>
+          <td>{{ row['viewer_id'] }}</td>
+          <td>{{ row['viewer_name'] }}</td>
+          <td>{{ row['channel_id'] }}</td>
+          <td>{{ row['channel_name'] }}</td>
+          <td>{{ row['start_date'] }}</td>
+          <td>{{ row['status'] }}</td>
+          <td class="actions-cell">
+            <a
+              class="btn btn-secondary"
+              href="{{ url_for(edit_endpoint, viewer_id=row['viewer_id'], channel_id=row['channel_id']) }}"
+            >Edit</a>
+            <form
+              method="post"
+              action="{{ url_for(delete_endpoint, viewer_id=row['viewer_id'], channel_id=row['channel_id']) }}"
+              class="inline-form"
+              onsubmit="return confirm('Delete this subscription?');"
+            >
+              <button type="submit" class="btn btn-danger">Delete</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+  <p class="muted">No subscriptions yet.</p>
+{% endif %}
+{% endblock %}

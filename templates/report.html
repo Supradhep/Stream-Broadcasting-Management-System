@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<p class="muted">UC-06: streamer assignments with channel names.</p>
+{% if rows %}
+<div class="data-table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>streamer_name</th>
+        <th>title</th>
+        <th>role</th>
+        <th>channel_name</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+        <tr>
+          <td>{{ row['streamer_name'] }}</td>
+          <td>{{ row['title'] }}</td>
+          <td>{{ row['role'] }}</td>
+          <td>{{ row['channel_name'] }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+  <p class="muted">No assignment data.</p>
+{% endif %}
+{% endblock %}

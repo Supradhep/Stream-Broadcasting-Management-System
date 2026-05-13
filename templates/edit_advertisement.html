@@ -1,0 +1,10 @@
+{% extends "form_panel.html" %}
+{% block form %}
+  <form method="post" class="form-grid">
+    <label>Brand name <input name="brand_name" required maxlength="100" value="{{ record['brand_name'] }}" /></label>
+    <label>Duration (seconds) <input name="ad_duration" type="number" min="1" required value="{{ record['ad_duration'] }}" /></label>
+    <label>Cost <input name="cost" type="number" step="0.01" min="0" required value="{{ record['cost'] }}" /></label>
+    <button type="submit">Update in database</button>
+  </form>
+{% endblock %}
+

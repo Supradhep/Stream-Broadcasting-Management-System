@@ -1,0 +1,17 @@
+{% extends "form_panel.html" %}
+{% block form %}
+  <p class="muted">
+    Editing subscription for <strong>{{ record['viewer_name'] }}</strong> on <strong>{{ record['channel_name'] }}</strong>
+  </p>
+  <form method="post" class="form-grid">
+    <label>Start date <input name="start_date" type="date" required value="{{ record['start_date'] }}" /></label>
+    <label>Status
+      <select name="status" required>
+        <option value="Active" {% if record['status'] == 'Active' %}selected{% endif %}>Active</option>
+        <option value="Inactive" {% if record['status'] == 'Inactive' %}selected{% endif %}>Inactive</option>
+      </select>
+    </label>
+    <button type="submit">Update in database</button>
+  </form>
+{% endblock %}
+

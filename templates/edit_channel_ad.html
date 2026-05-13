@@ -1,0 +1,11 @@
+{% extends "form_panel.html" %}
+{% block form %}
+  <p class="muted">
+    Editing schedule for <strong>{{ record['channel_name'] }}</strong> and <strong>{{ record['brand_name'] }}</strong>
+  </p>
+  <form method="post" class="form-grid">
+    <label>Display time (UTC) <input name="display_time" type="datetime-local" required value="{{ record['display_time'] }}" /></label>
+    <button type="submit">Update in database</button>
+  </form>
+{% endblock %}
+

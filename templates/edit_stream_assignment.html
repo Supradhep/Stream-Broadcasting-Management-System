@@ -1,0 +1,22 @@
+{% extends "form_panel.html" %}
+{% block form %}
+  <p class="muted">
+    Editing assignment for <strong>{{ record['streamer_name'] }}</strong> on <strong>{{ record['stream_title'] }}</strong>
+  </p>
+  <form method="post" class="form-grid">
+    <label>Assigned date <input name="assigned_date" type="date" required value="{{ record['assigned_date'] }}" /></label>
+    <label>Role
+      <select name="role" required>
+        <option value="Host" {% if record['role'] == 'Host' %}selected{% endif %}>Host</option>
+        <option value="Co-host" {% if record['role'] == 'Co-host' %}selected{% endif %}>Co-host</option>
+        <option value="Moderator" {% if record['role'] == 'Moderator' %}selected{% endif %}>Moderator</option>
+        <option value="Technical Director" {% if record['role'] == 'Technical Director' %}selected{% endif %}>
+          Technical Director
+        </option>
+        <option value="Guest" {% if record['role'] == 'Guest' %}selected{% endif %}>Guest</option>
+      </select>
+    </label>
+    <button type="submit">Update in database</button>
+  </form>
+{% endblock %}
+

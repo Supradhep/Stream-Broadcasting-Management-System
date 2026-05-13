@@ -1,0 +1,19 @@
+{% extends "form_panel.html" %}
+{% block form %}
+  <form method="post" class="form-grid">
+    <label>Title <input name="title" required maxlength="200" value="{{ record['title'] }}" /></label>
+    <label>Start time <input name="start_time" type="datetime-local" required value="{{ record['start_time'] }}" /></label>
+    <label>Duration (minutes) <input name="duration" type="number" min="1" required value="{{ record['duration'] }}" /></label>
+    <label>Channel
+      <select name="channel_id" required>
+        {% for c in channels %}
+          <option value="{{ c['channel_id'] }}" {% if c['channel_id'] == record['channel_id'] %}selected{% endif %}>
+            {{ c['channel_name'] }}
+          </option>
+        {% endfor %}
+      </select>
+    </label>
+    <button type="submit">Update in database</button>
+  </form>
+{% endblock %}
+

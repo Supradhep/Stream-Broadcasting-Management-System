@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ title|default('SBMS') }} — Stream Broadcasting Management</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="{{ url_for('index') }}">SBMS</a>
+    <nav class="nav-links">
+      <a href="{{ url_for('channels') }}">Channels</a>
+      <a href="{{ url_for('streams') }}">Streams</a>
+      <a href="{{ url_for('streamers') }}">Streamers</a>
+      <a href="{{ url_for('viewers') }}">Viewers</a>
+      <a href="{{ url_for('subscriptions') }}">Subscriptions</a>
+      <a href="{{ url_for('advertisements') }}">Ads</a>
+      <a href="{{ url_for('channel_ads') }}">Channel ads</a>
+      <a href="{{ url_for('view_history') }}">View history</a>
+      <a href="{{ url_for('stream_assignments') }}">Assignments</a>
+      <a href="{{ url_for('report_streamers') }}">Report</a>
+    </nav>
+  </header>
+
+  <main class="main">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <ul class="flash-list">
+          {% for category, message in messages %}
+            <li class="flash flash-{{ category }}">{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    <h1 class="page-title">{{ title }}</h1>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+  </footer>
+</body>
+</html>
